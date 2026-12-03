@@ -17,3 +17,20 @@ rev it up, and drag the model to orbit (tick "Orbit").
 
 Checked with `tools/smoke.py --browser chromium`: all checks pass in both layouts at
 1440x900, 1280x720 and 390x844.
+
+## Narrated video
+
+`video/` holds the narration script (`narration.json`), the spoken length of each line
+(`durations.json`), the start time of each line in the clip (`timeline.json`, written by the plan)
+and English subtitles (`how-a-car-engine-works.srt`). The clip plan is
+`tools/clips/engine_narrated.py`; `tools/record.py` gained `--browser chromium` and `--fps` so it
+renders on Linux without a GPU.
+
+How the 1 min 46 s video was made:
+
+1. Voice: each line of `narration.json` spoken with the open Kokoro TTS model (voice `af_heart`,
+   speed 0.95), and its length saved to `durations.json`.
+2. Picture: `python3 tools/record.py out.mp4 --plan tools/clips/engine_narrated.py --browser chromium --fps 30`
+3. Engine sound: the same plan with `--dry --log state.json`, then `tools/engine_sound.py`.
+4. Mix: voice lines placed at their `timeline.json` times, the engine ducked under the voice,
+   loudness-normalised to -16 LUFS, muxed with the subtitles as a soft track.

@@ -161,7 +161,11 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=180)
     ap.add_argument("--log", default="", help="write per-frame state [rate, input, theta, slow, playing] as JSON (sound tracks)")
     ap.add_argument("--dry", action="store_true", help="no screenshots, just run the timeline (use with --log)")
+    ap.add_argument("--browser", choices=["webkit", "chromium"], default="webkit", help="chromium uses SwiftShader WebGL (Linux / cloud)")
+    ap.add_argument("--fps", type=int, default=60, help="frames per second (30 halves the render time)")
     args = ap.parse_args()
+    global FPS
+    FPS = args.fps
     plan = load_plan(args.plan)
 
     ff = None
@@ -178,7 +182,7 @@ def main():
         ], stdin=subprocess.PIPE)
 
     with sync_playwright() as p:
-        browser = p.webkit.launch()
+        browser = p.webkit.launch() if args.browser == "webkit" else p.chromium.launch(args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"])
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=SCALE)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))

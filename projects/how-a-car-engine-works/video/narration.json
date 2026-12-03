@@ -1,0 +1,12 @@
+[
+ {"id": "intro",   "text": "This is a four-cylinder car engine, the kind you'll find in most cars. It turns petrol into motion by repeating four simple steps, over and over. Suck, squeeze, bang, and blow."},
+ {"id": "suck",    "text": "Let's pause it, and follow cylinder one. Step one: suck. The piston slides down while the intake valve opens, pulling in a mist of air and petrol, a bit like drawing back a syringe."},
+ {"id": "squeeze", "text": "Step two: squeeze. Both valves close, and the piston comes back up, squeezing the mixture into a tenth of the space. That makes it hot, and ready to burn."},
+ {"id": "bang",    "text": "Step three: bang. Just before the top, the spark plug fires. The mixture burns in a flash, and the hot gas shoves the piston down hard. This is the only step that makes power."},
+ {"id": "blow",    "text": "Step four: blow. The exhaust valve opens, and the rising piston pushes the burnt gas out towards the exhaust pipe. Then the whole cycle starts again."},
+ {"id": "crank",   "text": "Each piston pushes on the crankshaft through a connecting rod. The crankshaft turns all that up and down motion into spinning, and that spin is what drives the wheels."},
+ {"id": "order",   "text": "The four cylinders take turns, firing in the order one, three, four, two. So at any moment, one of them is on its power stroke, which keeps the engine running smoothly."},
+ {"id": "throttle","text": "Pressing the accelerator opens the throttle, letting in more air and fuel. Every bang gets bigger, and the engine speeds up."},
+ {"id": "cams",    "text": "Up top, the camshafts open each valve at exactly the right moment. A timing belt links them to the crankshaft, so everything stays perfectly in step."},
+ {"id": "outro",   "text": "Suck, squeeze, bang, blow. Thousands of times a minute. That's how a car engine works."}
+]

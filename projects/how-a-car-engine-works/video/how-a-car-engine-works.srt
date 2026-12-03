@@ -1,0 +1,39 @@
+1
+00:00:00,850 --> 00:00:12,847
+This is a four-cylinder car engine, the kind you'll find in most cars. It turns petrol into motion by repeating four simple steps, over and over. Suck, squeeze, bang, and blow.
+
+2
+00:00:13,347 --> 00:00:25,302
+Let's pause it, and follow cylinder one. Step one: suck. The piston slides down while the intake valve opens, pulling in a mist of air and petrol, a bit like drawing back a syringe.
+
+3
+00:00:25,802 --> 00:00:35,517
+Step two: squeeze. Both valves close, and the piston comes back up, squeezing the mixture into a tenth of the space. That makes it hot, and ready to burn.
+
+4
+00:00:36,017 --> 00:00:47,737
+Step three: bang. Just before the top, the spark plug fires. The mixture burns in a flash, and the hot gas shoves the piston down hard. This is the only step that makes power.
+
+5
+00:00:48,237 --> 00:00:58,549
+Step four: blow. The exhaust valve opens, and the rising piston pushes the burnt gas out towards the exhaust pipe. Then the whole cycle starts again.
+
+6
+00:00:59,049 --> 00:01:09,318
+Each piston pushes on the crankshaft through a connecting rod. The crankshaft turns all that up and down motion into spinning, and that spin is what drives the wheels.
+
+7
+00:01:09,818 --> 00:01:20,215
+The four cylinders take turns, firing in the order one, three, four, two. So at any moment, one of them is on its power stroke, which keeps the engine running smoothly.
+
+8
+00:01:20,715 --> 00:01:28,382
+Pressing the accelerator opens the throttle, letting in more air and fuel. Every bang gets bigger, and the engine speeds up.
+
+9
+00:01:28,882 --> 00:01:38,469
+Up top, the camshafts open each valve at exactly the right moment. A timing belt links them to the crankshaft, so everything stays perfectly in step.
+
+10
+00:01:38,969 --> 00:01:44,460
+Suck, squeeze, bang, blow. Thousands of times a minute. That's how a car engine works.

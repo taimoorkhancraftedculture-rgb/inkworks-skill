@@ -78,7 +78,7 @@ RECTS = """() => {
   const togs = {}; document.querySelectorAll('.tog').forEach((e) => { const b = e.getBoundingClientRect(); togs[e.dataset.layer] = { x: b.left, y: b.top, w: b.width, h: b.height }; });
   return { next: q('#nextBtn'), prev: q('#prevBtn'), play: q('#playBtn'), drive: q('#drive'), chart: q('#chart'),
            focus: all('#focusSeg button'), speeds: all('#slowSeg button'), phases: all('#phaseList li'),
-           actions: all('.act'), toggles: togs, stage: q('#stage'), viewport: { w: innerWidth, h: innerHeight } };
+           actions: all('.act'), toggles: togs, gauge: q('#gauge'), plot: q('#plot'), readouts: q('.readouts') || q('#readouts'), stage: q('#stage'), viewport: { w: innerWidth, h: innerHeight } };
 }"""
 
 
@@ -159,9 +159,13 @@ def main():
     ap.add_argument("--crf", type=int, default=16)
     ap.add_argument("--frames-every", type=int, default=0, help="only save every Nth frame as PNG (quick check)")
     ap.add_argument("--max-seconds", type=float, default=180)
-    ap.add_argument("--log", default="", help="write per-frame state [rate, input, theta, slow, playing] as JSON (sound tracks)")
+    ap.add_argument("--log", default="", help="write per-frame state [rate, input, theta, slow, playing, mech.releasing, mech.ram, mech.loadIdx] as JSON (sound tracks)")
     ap.add_argument("--dry", action="store_true", help="no screenshots, just run the timeline (use with --log)")
+    ap.add_argument("--browser", choices=["webkit", "chromium"], default="webkit", help="chromium uses SwiftShader WebGL (Linux / cloud)")
+    ap.add_argument("--fps", type=int, default=60, help="frames per second (30 halves the render time)")
     args = ap.parse_args()
+    global FPS
+    FPS = args.fps
     plan = load_plan(args.plan)
 
     ff = None
@@ -178,7 +182,7 @@ def main():
         ], stdin=subprocess.PIPE)
 
     with sync_playwright() as p:
-        browser = p.webkit.launch()
+        browser = p.webkit.launch() if args.browser == "webkit" else p.chromium.launch(args=["--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--ignore-gpu-blocklist"])
         page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=SCALE)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -220,7 +224,7 @@ def main():
             page.evaluate("([x, y, p, k]) => window.__cursor(x, y, p, k)", [x, y, pressed, ring if ring <= 1 else -1])
             page.evaluate("(dt) => window.__step(dt)", dt)
             if args.log:
-                log.append(page.evaluate("(() => { const s = window.__sheet.state; return [s.rate, s.input, s.theta, s.slow, s.playing ? 1 : 0]; })()"))
+                log.append(page.evaluate("(() => { const s = window.__sheet.state; return [s.rate, s.input, s.theta, s.slow, s.playing ? 1 : 0, s.mech.releasing ? 1 : 0, s.mech.ram ?? 0, s.mech.loadIdx ?? 0]; })()"))
             if args.dry:
                 pass
             elif ff:
@@ -238,7 +242,7 @@ def main():
         ff.wait()
     if args.log:
         with open(args.log, "w") as fh:
-            json.dump({"fps": FPS, "fields": ["rate", "input", "theta", "slow", "playing"], "frames": log}, fh)
+            json.dump({"fps": FPS, "fields": ["rate", "input", "theta", "slow", "playing", "releasing", "ram", "load"], "frames": log}, fh)
         print(f"logged {len(log)} frames to {args.log}")
     print(f"wrote {args.out}: {n} frames, {n / FPS:.2f}s")
     print("\n".join(errors) if errors else "no page errors")

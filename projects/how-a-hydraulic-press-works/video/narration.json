@@ -1,0 +1,11 @@
+[
+ {"id": "intro",    "text": "This is a hydraulic press, the same idea that's inside a car jack. With one hand on this handle, you can lift a load of a tonne. Here's how a small push becomes a huge force."},
+ {"id": "parts",    "text": "On the left is a tank of oil. In the middle, a small pump with a thin plunger. On the right, a big cylinder with a wide piston, called the ram, holding up the load."},
+ {"id": "draw",     "text": "Step one: draw. Lift the handle, and the plunger rises. Oil from the tank pushes open the inlet valve and fills the pump. The outlet valve stays shut, so the load can't sink."},
+ {"id": "push",     "text": "Step two: push. Press the handle down. Oil hardly squashes at all, so the pressure jumps. The inlet valve is pressed shut, the outlet valve opens, and oil is forced under the big ram."},
+ {"id": "pascal",   "text": "Here's the trick. Pascal's law says the pressure is the same everywhere in the oil. The ram has twenty-five times the area of the plunger, so it pushes twenty-five times harder."},
+ {"id": "tradeoff", "text": "But there's a catch. The ram only moves one twenty-fifth as far. Each push lifts the load about one millimetre, so you pump, and pump again."},
+ {"id": "load",     "text": "Add more weight, and the oil pressure rises to hold it up. Your push gets harder too, but it's still only a tiny fraction of the load."},
+ {"id": "release",  "text": "To bring the load down, open the release valve. The oil flows back into the tank, and the ram sinks gently."},
+ {"id": "outro",    "text": "A small force over a long distance becomes a big force over a short one. That's how a hydraulic piston works."}
+]

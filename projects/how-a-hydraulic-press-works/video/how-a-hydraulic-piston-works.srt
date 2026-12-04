@@ -1,0 +1,104 @@
+1
+00:00:00,600 --> 00:00:04,947
+This is a hydraulic press, the same idea that's inside a car jack.
+
+2
+00:00:04,947 --> 00:00:08,964
+With one hand on this handle, you can lift a load of a tonne.
+
+3
+00:00:08,964 --> 00:00:11,928
+Here's how a small push becomes a huge force.
+
+4
+00:00:12,628 --> 00:00:14,457
+On the left is a tank of oil.
+
+5
+00:00:14,457 --> 00:00:17,485
+In the middle, a small pump with a thin plunger.
+
+6
+00:00:17,485 --> 00:00:22,847
+On the right, a big cylinder with a wide piston, called the ram, holding up the load.
+
+7
+00:00:23,567 --> 00:00:24,568
+Step one: draw.
+
+8
+00:00:24,568 --> 00:00:27,171
+Lift the handle, and the plunger rises.
+
+9
+00:00:27,171 --> 00:00:31,510
+Oil from the tank pushes open the inlet valve and fills the pump.
+
+10
+00:00:31,510 --> 00:00:34,980
+The outlet valve stays shut, so the load can't sink.
+
+11
+00:00:35,680 --> 00:00:36,681
+Step two: push.
+
+12
+00:00:36,681 --> 00:00:38,149
+Press the handle down.
+
+13
+00:00:38,149 --> 00:00:41,485
+Oil hardly squashes at all, so the pressure jumps.
+
+14
+00:00:41,485 --> 00:00:47,691
+The inlet valve is pressed shut, the outlet valve opens, and oil is forced under the big ram.
+
+15
+00:00:48,391 --> 00:00:49,438
+Here's the trick.
+
+16
+00:00:49,438 --> 00:00:53,439
+Pascal's law says the pressure is the same everywhere in the oil.
+
+17
+00:00:53,439 --> 00:00:59,164
+The ram has twenty-five times the area of the plunger, so it pushes twenty-five times harder.
+
+18
+00:00:59,864 --> 00:01:01,104
+But there's a catch.
+
+19
+00:01:01,104 --> 00:01:03,769
+The ram only moves one twenty-fifth as far.
+
+20
+00:01:03,769 --> 00:01:08,419
+Each push lifts the load about one millimetre, so you pump, and pump again.
+
+21
+00:01:09,119 --> 00:01:12,636
+Add more weight, and the oil pressure rises to hold it up.
+
+22
+00:01:12,636 --> 00:01:17,183
+Your push gets harder too, but it's still only a tiny fraction of the load.
+
+23
+00:01:17,883 --> 00:01:20,844
+To bring the load down, open the release valve.
+
+24
+00:01:20,844 --> 00:01:24,560
+The oil flows back into the tank, and the ram sinks gently.
+
+25
+00:01:25,260 --> 00:01:29,996
+A small force over a long distance becomes a big force over a short one.
+
+26
+00:01:29,996 --> 00:01:32,364
+That's how a hydraulic piston works.
+

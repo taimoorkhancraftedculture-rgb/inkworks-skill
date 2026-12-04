@@ -45,7 +45,7 @@ const LOCKS = Math.cos(PRESSURE) - MU_STATIC / TAN_LEAD < 0;   // back-drive eff
 const YW = 0.8;                                     // worm axis height
 const YC = YW + R + RW;                             // wheel centre height (centre distance 1.7)
 const DZ = 2.0;                                     // drum position along the output shaft
-const RD = 0.32;                                    // drum radius
+const RD = 0.24;                                    // drum radius
 const LIFT_PER_DEG = (RD * D2R) / RATIO;            // load rise per worm degree
 const SLAB_H = 0.2;
 const CYCLE = 1080;
@@ -338,11 +338,13 @@ export default {
       // and the worm has come back to a whole number of turns
       if (m.lowering) {
         const rate = Math.max(1080, (s.rate / 60) * 360 / s.slow);
-        const target = Math.ceil((m.back + 1e-6) / 360) * 360;
         let d = rate * dt;
-        if (m.lift <= 0 && m.back + d >= target) {
-          d = target - m.back; m.lowering = false;
-          window.__sheet?.setPlaying(true);
+        if (m.lift <= 0) {
+          const target = Math.ceil((m.back - 1e-6) / 360) * 360;   // the next whole turn (tolerant of float drift)
+          if (m.back + d >= target - 1e-6) {
+            d = 0; m.back = target; m.lowering = false;
+            window.__sheet?.setPlaying(true);
+          }
         }
         m.back += d;
         m.lift = Math.max(0, m.lift - d * LIFT_PER_DEG);

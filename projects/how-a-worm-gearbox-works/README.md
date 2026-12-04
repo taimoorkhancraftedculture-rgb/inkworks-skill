@@ -25,3 +25,23 @@ Then open http://localhost:9081/ (or http://localhost:9081/?layout=figure for th
 pip install playwright==1.63.0
 python3 tools/smoke.py --url http://localhost:9081/ --browser chromium
 ```
+
+## Narrated video
+
+`video/` holds the narration script (`narration.json`), the spoken length of each line
+(`durations.json`), the start time of each line in the clip (`timeline.json`, written by the plan)
+and English subtitles (`how-a-worm-gearbox-works.srt`). The clip plan is
+`tools/clips/worm_narrated.py`; it zooms the camera in on the mesh for the three steps with page
+JavaScript (`Script.js()` in `tools/record.py`). The rendered MP4 is not committed (it is large).
+
+How the video was made:
+
+1. Voice: each line of `narration.json` spoken with the open Kokoro TTS model (voice `af_heart`,
+   speed 0.95, model files from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0),
+   and its length saved to `durations.json`.
+2. Picture: `python3 tools/record.py out.mp4 --plan tools/clips/worm_narrated.py --browser chromium --fps 30`
+3. Machine sound: the same plan with `--dry --log state.json`, then
+   `python3 tools/worm_sound.py state.json gearbox.wav` (motor hum and whine, thread swish, a tock per tooth,
+   rope creak, load clank, and a thunk when the motor stops).
+4. Mix and subtitles: `python3 tools/mix_narration.py VOICE_DIR gearbox.wav mix.wav video/how-a-worm-gearbox-works.srt`,
+   then ffmpeg muxes the picture, the mix (loudness-normalised to -16 LUFS) and the subtitles as a soft track.

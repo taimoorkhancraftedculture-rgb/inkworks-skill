@@ -78,7 +78,7 @@ RECTS = """() => {
   const togs = {}; document.querySelectorAll('.tog').forEach((e) => { const b = e.getBoundingClientRect(); togs[e.dataset.layer] = { x: b.left, y: b.top, w: b.width, h: b.height }; });
   return { next: q('#nextBtn'), prev: q('#prevBtn'), play: q('#playBtn'), drive: q('#drive'), chart: q('#chart'),
            focus: all('#focusSeg button'), speeds: all('#slowSeg button'), phases: all('#phaseList li'),
-           actions: all('.act'), toggles: togs, gauge: q('#gauge'), plot: q('#plot'), readouts: q('.readouts') || q('#readouts'), stage: q('#stage'), viewport: { w: innerWidth, h: innerHeight } };
+           actions: all('.act'), toggles: togs, gauge: q('#gauge'), plot: q('#plot'), readouts: q('#readout'), stage: q('#stage'), viewport: { w: innerWidth, h: innerHeight } };
 }"""
 
 
@@ -120,6 +120,11 @@ class Script:
         self.t += 0.08
         return self
 
+    def js(self, code):
+        """Run page JavaScript at this point of the timeline (camera moves, etc.)."""
+        self.events.append((self.t, "js", code))
+        return self
+
     def at(self, t):
         x, y = self.pos if not self.moves else self.moves[0][2]
         for t0, t1, a, b, fn in self.moves:
@@ -159,7 +164,7 @@ def main():
     ap.add_argument("--crf", type=int, default=16)
     ap.add_argument("--frames-every", type=int, default=0, help="only save every Nth frame as PNG (quick check)")
     ap.add_argument("--max-seconds", type=float, default=180)
-    ap.add_argument("--log", default="", help="write per-frame state [rate, input, theta, slow, playing, mech.releasing, mech.ram, mech.loadIdx] as JSON (sound tracks)")
+    ap.add_argument("--log", default="", help="write per-frame state [rate, input, theta, slow, playing, mech.lowering, mech.lift, mech.loadIdx, mech.psi] as JSON (sound tracks)")
     ap.add_argument("--dry", action="store_true", help="no screenshots, just run the timeline (use with --log)")
     ap.add_argument("--browser", choices=["webkit", "chromium"], default="webkit", help="chromium uses SwiftShader WebGL (Linux / cloud)")
     ap.add_argument("--fps", type=int, default=60, help="frames per second (30 halves the render time)")
@@ -203,7 +208,7 @@ def main():
         print(f"plan: {end:.1f}s, {int(end * FPS)} frames", flush=True)
 
         dt = 1000 / FPS
-        events = sorted(s.events)
+        events = sorted(s.events, key=lambda e: e[0])
         ei, pressed, last_press = 0, False, -9.0
         n, started, log = 0, time.monotonic(), []
         x, y = s.at(0)
@@ -215,7 +220,9 @@ def main():
                 x, y = nx, ny
                 page.mouse.move(x, y)
             while ei < len(events) and events[ei][0] <= t:
-                if events[ei][1] == "down":
+                if events[ei][1] == "js":
+                    page.evaluate(events[ei][2])
+                elif events[ei][1] == "down":
                     page.mouse.down(); pressed = True; last_press = t
                 else:
                     page.mouse.up(); pressed = False
@@ -224,7 +231,7 @@ def main():
             page.evaluate("([x, y, p, k]) => window.__cursor(x, y, p, k)", [x, y, pressed, ring if ring <= 1 else -1])
             page.evaluate("(dt) => window.__step(dt)", dt)
             if args.log:
-                log.append(page.evaluate("(() => { const s = window.__sheet.state; return [s.rate, s.input, s.theta, s.slow, s.playing ? 1 : 0, s.mech.releasing ? 1 : 0, s.mech.ram ?? 0, s.mech.loadIdx ?? 0]; })()"))
+                log.append(page.evaluate("(() => { const s = window.__sheet.state; return [s.rate, s.input, s.theta, s.slow, s.playing ? 1 : 0, s.mech.lowering ? 1 : 0, s.mech.lift ?? 0, s.mech.loadIdx ?? 0, s.mech.psi ?? s.theta]; })()"))
             if args.dry:
                 pass
             elif ff:
@@ -242,7 +249,7 @@ def main():
         ff.wait()
     if args.log:
         with open(args.log, "w") as fh:
-            json.dump({"fps": FPS, "fields": ["rate", "input", "theta", "slow", "playing", "releasing", "ram", "load"], "frames": log}, fh)
+            json.dump({"fps": FPS, "fields": ["rate", "input", "theta", "slow", "playing", "lowering", "lift", "load", "psi"], "frames": log}, fh)
         print(f"logged {len(log)} frames to {args.log}")
     print(f"wrote {args.out}: {n} frames, {n / FPS:.2f}s")
     print("\n".join(errors) if errors else "no page errors")

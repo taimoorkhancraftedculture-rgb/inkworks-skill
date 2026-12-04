@@ -1,6 +1,6 @@
 """Lay the voice-over on the clip's timeline, duck the machine sound under it, and write subtitles.
 
-  python3 tools/mix_narration.py VOICE_DIR press.wav mix.wav video/how-a-hydraulic-piston-works.srt
+  python3 tools/mix_narration.py VOICE_DIR gearbox.wav mix.wav video/how-a-worm-gearbox-works.srt
 
 VOICE_DIR holds one <id>.wav per line of video/narration.json; video/timeline.json (written by the
 clip plan) says when each line starts. Subtitle cues split each line by sentence and share out its

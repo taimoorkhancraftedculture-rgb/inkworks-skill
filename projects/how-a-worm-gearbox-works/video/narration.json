@@ -1,0 +1,12 @@
+[
+ {"id": "intro",   "text": "This is a worm gearbox. It takes a fast electric motor and turns it into a slow, strong pull, strong enough to lift heavy loads. Here's how it works."},
+ {"id": "parts",   "text": "The motor spins a steel screw, called the worm. Above it sits a big bronze gear, the worm wheel. The wheel turns a drum, and the drum winds in a rope that lifts the load."},
+ {"id": "enter",   "text": "Let's zoom in and follow one tooth. Step one: enter. As the worm spins, a tooth slides into the groove of its thread. At first, the thread only touches the edge of the tooth."},
+ {"id": "drive",   "text": "Step two: drive. In the middle, the thread presses squarely on the tooth, like a nut on a turning screw. It pushes the tooth along by one tooth-width for every turn of the worm."},
+ {"id": "leave",   "text": "Step three: leave. The tooth slides out the other side, while the next one is already taking over. Three teeth always share the work, so it runs smooth and quiet."},
+ {"id": "ratio",   "text": "So, one turn of the worm moves the wheel by just one tooth. The wheel has forty teeth, so the motor turns forty times for every single turn of the wheel."},
+ {"id": "torque",  "text": "Slower means stronger. Even after friction, the wheel gets about twenty times the motor's turning force. Add more weight, and it still lifts it."},
+ {"id": "lock",    "text": "Now stop the motor. The load stays exactly where it is. The thread is so shallow that friction won't let the wheel turn the worm backwards. This is called self-locking."},
+ {"id": "lower",   "text": "To bring the load down, the motor simply runs in reverse."},
+ {"id": "outro",   "text": "A huge reduction in a small box, with a built-in brake. That's how a worm gearbox works."}
+]

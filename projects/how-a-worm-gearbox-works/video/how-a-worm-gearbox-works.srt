@@ -1,0 +1,112 @@
+1
+00:00:00,600 --> 00:00:02,132
+This is a worm gearbox.
+
+2
+00:00:02,132 --> 00:00:09,060
+It takes a fast electric motor and turns it into a slow, strong pull, strong enough to lift heavy loads.
+
+3
+00:00:09,060 --> 00:00:10,392
+Here's how it works.
+
+4
+00:00:11,092 --> 00:00:14,046
+The motor spins a steel screw, called the worm.
+
+5
+00:00:14,046 --> 00:00:17,063
+Above it sits a big bronze gear, the worm wheel.
+
+6
+00:00:17,063 --> 00:00:21,652
+The wheel turns a drum, and the drum winds in a rope that lifts the load.
+
+7
+00:00:22,522 --> 00:00:24,858
+Let's zoom in and follow one tooth.
+
+8
+00:00:24,858 --> 00:00:25,926
+Step one: enter.
+
+9
+00:00:25,926 --> 00:00:30,198
+As the worm spins, a tooth slides into the groove of its thread.
+
+10
+00:00:30,198 --> 00:00:33,935
+At first, the thread only touches the edge of the tooth.
+
+11
+00:00:34,635 --> 00:00:35,628
+Step two: drive.
+
+12
+00:00:35,628 --> 00:00:41,026
+In the middle, the thread presses squarely on the tooth, like a nut on a turning screw.
+
+13
+00:00:41,026 --> 00:00:45,494
+It pushes the tooth along by one tooth-width for every turn of the worm.
+
+14
+00:00:46,194 --> 00:00:47,327
+Step three: leave.
+
+15
+00:00:47,327 --> 00:00:52,299
+The tooth slides out the other side, while the next one is already taking over.
+
+16
+00:00:52,299 --> 00:00:56,263
+Three teeth always share the work, so it runs smooth and quiet.
+
+17
+00:00:56,963 --> 00:01:00,615
+So, one turn of the worm moves the wheel by just one tooth.
+
+18
+00:01:00,615 --> 00:01:06,371
+The wheel has forty teeth, so the motor turns forty times for every single turn of the wheel.
+
+19
+00:01:07,071 --> 00:01:08,426
+Slower means stronger.
+
+20
+00:01:08,426 --> 00:01:13,415
+Even after friction, the wheel gets about twenty times the motor's turning force.
+
+21
+00:01:13,415 --> 00:01:15,818
+Add more weight, and it still lifts it.
+
+22
+00:01:16,518 --> 00:01:17,682
+Now stop the motor.
+
+23
+00:01:17,682 --> 00:01:19,827
+The load stays exactly where it is.
+
+24
+00:01:19,827 --> 00:01:24,914
+The thread is so shallow that friction won't let the wheel turn the worm backwards.
+
+25
+00:01:24,914 --> 00:01:26,630
+This is called self-locking.
+
+26
+00:01:27,330 --> 00:01:30,743
+To bring the load down, the motor simply runs in reverse.
+
+27
+00:01:33,330 --> 00:01:36,810
+A huge reduction in a small box, with a built-in brake.
+
+28
+00:01:36,810 --> 00:01:38,834
+That's how a worm gearbox works.
+

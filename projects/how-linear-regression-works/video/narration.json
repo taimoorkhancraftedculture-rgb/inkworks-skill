@@ -1,0 +1,12 @@
+[
+ {"id": "intro",   "text": "This is linear regression, one of the simplest ideas in machine learning. It finds the straight line that best fits a set of data. Here's how it does it."},
+ {"id": "data",    "text": "Each dot is a house. Its size runs along the bottom, and its price runs up the side. Bigger houses tend to cost more, so a straight line should fit. The model starts with a guess: a flat line."},
+ {"id": "measure", "text": "Next, we measure how wrong that guess is. For each house, the gap between its real price and the line is called the residual. We square each gap, shown by these squares, so big misses count extra. The average of all the squares is the error."},
+ {"id": "bowl",    "text": "Every possible line, every slope and intercept, has its own error. Put them all together and you get this bowl. Our flat guess sits high up on its side."},
+ {"id": "descend", "text": "Gradient descent finds the bottom. At each step, it checks which way is downhill, and takes a small step that way. Watch the ball roll down, the line tilt into place, and the squares shrink."},
+ {"id": "bottom",  "text": "At the bottom, the error is as small as it can be. This is the least squares line, the best straight line through the data."},
+ {"id": "predict", "text": "Now the model can make predictions. Give it a house of three hundred and thirty square meters, and it reads the price straight off the line."},
+ {"id": "rate",    "text": "The size of each step is called the learning rate. Too small, and the ball stops short of the bottom. Too big, and it overshoots, zigzagging from side to side."},
+ {"id": "outlier", "text": "And because the misses are squared, one odd house, like this big one that sold cheaply, pulls the whole line towards it."},
+ {"id": "outro",   "text": "Guess, measure, step downhill, repeat. That's how linear regression works."}
+]
